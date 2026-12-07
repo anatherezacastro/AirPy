@@ -29,7 +29,7 @@ def verificar_crianca(quantidade_criancas):
         return False
 
 #testando a função
-resultado= verificar_crianca(0)
+resultado= verificar_crianca(2)
 print(resultado)
 
 
@@ -42,5 +42,15 @@ def calcular_desconto(valor_hospedagem, crianca):
     return desconto
 
 #testando a função
-resultado= calcular_desconto(600, False)
+resultado= calcular_desconto(600, True)
 print("Desconto: ", resultado)
+
+
+#Função para calcular o valor total da hospedagem
+def calcular_total(valor_hospedagem, desconto):
+    total= valor_hospedagem - desconto
+    return total
+
+#testando a função
+resultado= calcular_total(600, 60)
+print("Valor final da hospedagem: R$ ", resultado)
