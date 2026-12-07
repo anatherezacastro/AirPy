@@ -19,3 +19,15 @@ def calcular_diarias(data_checkin, data_checkout):
 #testando a função
 resultado= calcular_diarias("15/12/2026", "12/12/2026")
 print("Quantidade de diárias: ", resultado)
+
+
+#Função de verificar se há crianças
+def verificar_crianca(quantidade_criancas):
+    if quantidade_criancas > 0:
+        return True
+    else:
+        return False
+
+#testando a função
+resultado= verificar_crianca(0)
+print(resultado)
