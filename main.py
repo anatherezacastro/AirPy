@@ -19,7 +19,6 @@ quartos = [
 ]
 
 visualizar_quartos(tipos_quartos)
-verificar_disponibilidade(quartos)
 resumo_quartos(quartos)
 cadastrar_hospedes()
 realizar_reserva(quartos)

@@ -8,19 +8,21 @@ def visualizar_quartos(tipos_quartos):
 
 
 #verificação de quartos individuais para reserva
-def verificar_disponibilidade(quartos):
-    nome_quarto = input('Digite o nome do quarto que deseja verificar a disponibilidade (ex: Quarto 1): ')
+def verificar_disponibilidade(quartos, nome_quarto):
     encontrado = False
     for l in range(len(quartos)):
         if quartos[l][0] == nome_quarto:
             encontrado = True
             if quartos[l][2] == 'Disponível':
                 print(f'O {quartos[l][0]} está disponível para reserva.')
+                return True
             else:
                 print(f'O {quartos[l][0]} não está disponível para reserva.')
+                return False
+            
     if encontrado == False:
         print('Quarto não encontrado. Por favor, verifique o nome digitado e tente novamente.')
-
+        return False
 
 #Faz uma análise geral de quantos quartos estão disponíveis ou indisponíveis
 def resumo_quartos(quartos):
