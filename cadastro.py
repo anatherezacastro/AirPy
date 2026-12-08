@@ -1,7 +1,11 @@
 #Autor: Alicia do Nascimento Freitas
 #Cadastro de hospedes - Função 1 Alicia
 import csv
+
 from gerenciamento import verificar_disponibilidade
+
+from calculos import calcular_diarias, verificar_crianca, calcular_desconto, calcular_total
+
 hospedes = []
 
 arq = open('hospedes.csv', 'r', newline='')
@@ -42,7 +46,7 @@ def cadastrar_hospedes():
             continuar = input('Deseja cadastrar outro hóspede? Aperte S para sim ou N para não: ').upper()
 
 
-#Realizar reserva - Função 2 Alicia
+# Realizar reserva - Função 2 Alicia
 reservas = []
 
 arquivo = open('reservas.csv', 'r', newline='', encoding='utf-8')
@@ -53,16 +57,19 @@ for linha in leitor:
 
 arquivo.close()
 
-def realizar_reserva(quartos):
+
+def realizar_reserva(quartos, tipos_quartos):
     if len(hospedes) == 0:
         print('Não existem hóspedes cadastrados!')
         return
 
     continuar = 'S'
+
     while continuar == 'S':
         quantidade_hospedes = int(input('Digite a quantidade de hóspedes: '))
+        quantidade_criancas = int(input('Quantas crianças estarão hospedadas? '))
 
-        print('Hospedes cadastrados: ')
+        print('Hóspedes cadastrados:')
 
         for i in range(len(hospedes)):
             print(f'Hóspede {i + 1}: Nome: {hospedes[i][0]}')
@@ -77,22 +84,59 @@ def realizar_reserva(quartos):
         cpf = hospedes[escolha - 1][1]
 
         nome_quarto = input('Digite o nome do quarto desejado (ex: Quarto 1): ')
+
+        tipo_quarto = ''
+
+        for i in range(len(quartos)):
+            if quartos[i][0] == nome_quarto:
+                tipo_quarto = quartos[i][1]
+
+        if tipo_quarto == '':
+            print('Quarto não encontrado!')
+            return
+
+        preco_diaria = 0
+
+        preco_diaria = 0
+
+        for i in range(len(tipos_quartos)):
+            if tipos_quartos[i][0] == tipo_quarto:
+                preco_diaria = tipos_quartos[i][2]
+
         data_entrada = int(input('Digite a data de entrada (AAAAMMDD): '))
         data_saida = int(input('Digite a data de saída (AAAAMMDD): '))
 
         if data_saida <= data_entrada:
             print('Data de saída inválida!')
 
-        else: 
-            if verificar_disponibilidade(quartos, nome_quarto):
-                reservas.append([nome, cpf, quantidade_hospedes, nome_quarto, data_entrada, data_saida])
-            
-                arq = open('reservas.csv', 'a', newline='', encoding='utf-8')
-                escritor = csv.writer(arq)
-                escritor.writerow([nome, cpf, quantidade_hospedes, nome_quarto, data_entrada, data_saida])
-                arq.close()
+        else:
+            if verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data_saida):
 
-                print('Reserva realizada!!')
+                diarias = calcular_diarias(data_entrada, data_saida)
+
+                if diarias > 0:
+                    crianca = verificar_crianca(quantidade_criancas)
+
+                    valor_hospedagem = preco_diaria * diarias
+                    desconto = calcular_desconto(valor_hospedagem, crianca)
+                    total = calcular_total(valor_hospedagem, desconto)
+
+                    print('Quantidade de diárias:', diarias)
+                    print('Desconto: R$', desconto)
+                    print('Valor total: R$', total)
+
+                    reservas.append([nome, cpf, quantidade_hospedes, quantidade_criancas, nome_quarto, data_entrada, data_saida, total])
+
+                    arq = open('reservas.csv', 'a', newline='', encoding='utf-8')
+                    escritor = csv.writer(arq)
+                    escritor.writerow([nome, cpf, quantidade_hospedes, quantidade_criancas, nome_quarto, data_entrada, data_saida, total])
+                    arq.close()
+
+                    print('Reserva realizada!')
+
+                else:
+                    print('Não foi possível calcular as diárias.')
+
             else:
                 print('Não foi possível realizar a reserva.')
 
