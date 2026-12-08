@@ -6,8 +6,8 @@ from datetime import datetime
 def calcular_diarias(data_checkin, data_checkout):
     formato= "%Y%m%d"
 
-    entrada= datetime.strptime(str(data_checkin, formato))
-    saida= datetime.strptime(str(data_checkout, formato))
+    entrada= datetime.strptime(str(data_checkin), formato)
+    saida= datetime.strptime(str(data_checkout), formato)
 
     if saida > entrada:
         diarias= (saida - entrada).days
@@ -17,7 +17,7 @@ def calcular_diarias(data_checkin, data_checkout):
         return 0
 
 #testando a função
-resultado= calcular_diarias("15/12/2026", "12/12/2026")
+resultado= calcular_diarias("20261215", "20261212")
 print("Quantidade de diárias: ", resultado)
 
 
