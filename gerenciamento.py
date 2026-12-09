@@ -17,7 +17,7 @@ def verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data
             encontrado = True
 
         for j in range(len(reservas)):
-            if reservas[j][3] == nome_quarto:
+            if reservas[j][4] == nome_quarto:
                 entrada_reservada = int(reservas[j][5])
                 saida_reservada = int(reservas[j][6])
 
