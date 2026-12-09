@@ -15,22 +15,21 @@ def verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data
     for l in range(len(quartos)):
         if quartos[l][0] == nome_quarto:
             encontrado = True
-
-        for j in range(len(reservas)):
-            if reservas[j][4] == nome_quarto:
-                entrada_reservada = int(reservas[j][5])
-                saida_reservada = int(reservas[j][6])
-
-                if data_entrada < saida_reservada and data_saida > entrada_reservada:
-                    print('O quarto está indisponível para o período selecionado.')
-                    return False
-                
-        print('O quarto está disponível para o período selecionado.')
-        return True
-
     if encontrado == False:
-        print('Quarto não encontrado. Por favor, verifique o nome digitado e tente novamente.')
-        return False 
+            print('Quarto não encontrado. Por favor, verifique o nome digitado e tente novamente.')
+            return False
+
+    for j in range(len(reservas)):
+        if reservas[j][4] == nome_quarto:
+            entrada_reservada = int(reservas[j][5])
+            saida_reservada = int(reservas[j][6])
+
+            if data_entrada < saida_reservada and data_saida > entrada_reservada:
+                print('O quarto está indisponível para o período selecionado.')
+                return False
+                
+    print('O quarto está disponível para o período selecionado.')
+    return True
     
 
 #Faz uma análise geral de quantos quartos estão disponíveis ou indisponíveis

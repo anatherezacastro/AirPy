@@ -11,7 +11,7 @@ hospedes = []
 arq = open('hospedes.csv', 'r', newline='')
 leitor = csv.reader(arq)
 
-for linha in leitor:
+for linha in leitor: 
     if linha:              
         hospedes.append(linha)
 
@@ -31,22 +31,26 @@ def cadastrar_hospedes():
             if hospedes[i][1] == cpf:
                 encontrado = True
 
-        if encontrado == True:
-            print('Este hóspede já está cadastrado!')
-            return
-        else:
-            telefone = input('Digite o telefone para contato: ')
+        while encontrado == True:
+            print('CPF já cadastrado! Por favor, digite outro CPF.')
+            cpf = input('Digite o CPF do hóspede: ')
+            encontrado = False
 
-            hospedes.append([nome, cpf, telefone])
+            for i in range(len(hospedes)):
+                if hospedes[i][1] == cpf:
+                    encontrado = True
 
-            arq = open('hospedes.csv', 'a', newline='')
-            escritor = csv.writer(arq)
-            escritor.writerow([nome,cpf,telefone])
-            arq.close()
+        telefone = input('Digite o telefone para contato: ')
+
+        hospedes.append([nome, cpf, telefone])
+
+        arq = open('hospedes.csv', 'a', newline='')
+        escritor = csv.writer(arq)
+        escritor.writerow([nome,cpf,telefone])
+        arq.close()
         
-            continuar = input('Deseja cadastrar outro hóspede? Aperte S para sim ou N para não: ').upper()
-
-
+        continuar = input('Deseja cadastrar outro hóspede? Aperte S para sim ou N para não: ').upper()
+    
 # Realizar reserva - Função 2 Alicia
 reservas = []
 
@@ -143,3 +147,6 @@ def realizar_reserva(quartos, tipos_quartos):
                 print('Não foi possível realizar a reserva.')
 
         continuar = input('Deseja realizar outra reserva? Aperte S para sim ou N para não: ').upper()
+
+        if continuar == 'N':
+            print('Obrigado por utilizar o AirPy, volte sempre!')
