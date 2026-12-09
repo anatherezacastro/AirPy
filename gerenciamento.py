@@ -18,8 +18,8 @@ def verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data
 
         for j in range(len(reservas)):
             if reservas[j][3] == nome_quarto:
-                entrada_reservada = int(reservas[j][4])
-                saida_reservada = int(reservas[j][5])
+                entrada_reservada = int(reservas[j][5])
+                saida_reservada = int(reservas[j][6])
 
                 if data_entrada < saida_reservada and data_saida > entrada_reservada:
                     print('O quarto está indisponível para o período selecionado.')

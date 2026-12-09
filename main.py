@@ -21,5 +21,5 @@ quartos = [
 visualizar_quartos(tipos_quartos)
 resumo_quartos(quartos)
 cadastrar_hospedes()
-realizar_reserva(quartos)
+realizar_reserva(quartos, tipos_quartos)
 
