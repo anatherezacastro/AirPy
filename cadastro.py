@@ -50,7 +50,7 @@ def cadastrar_hospedes():
 # Realizar reserva - Função 2 Alicia
 reservas = []
 
-arquivo = open('reservas.csv', 'r', newline='', encoding='utf-8')
+arquivo = open('reservas.csv', 'r', newline='')
 leitor = csv.reader(arquivo)
 
 for linha in leitor:
@@ -96,8 +96,6 @@ def realizar_reserva(quartos, tipos_quartos):
         if tipo_quarto == '':
             print('Quarto não encontrado!')
             return
-
-        preco_diaria = 0
 
         preco_diaria = 0
 
