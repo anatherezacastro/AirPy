@@ -1,0 +1,13 @@
+Diário de IA — Projeto AirPy
+Nome: Luís Felipe de Oliveira Almeida 
+1. Verificação de disponibilidade dos quartos
+Utilizei a IA para auxiliar na construção da lógica da função verificar_disponibilidade(), principalmente na comparação das datas das reservas.
+A IA ajudou a desenvolver a condição:
+if data_entrada < saida_reservada and data_saida > entrada_reservada:
+2. Verificação de CPF
+Utilizei a IA para ajudar na lógica de verificação de CPF durante o cadastro dos hóspedes. A ideia era percorrer os hóspedes já cadastrados no arquivo CSV e comparar os CPFs, evitando que um mesmo CPF fosse cadastrado mais de uma vez.
+3. Resolução de erro relacionado ao CSV e aos índices
+Também utilizei a IA para identificar e corrigir um erro relacionado aos índices das informações armazenadas nos arquivos CSV (Index-Erro). O problema estava na forma como os dados eram acessados pelas posições das listas, causando erros ao tentar consultar determinadas informações.
+4. Resumo das reservas
+Utilizei a inteligência artificial como apoio na criação da função resumo_reservas(). Ela me ajudou a organizar a lógica dos dois laços de repetição (for), da variável encontrado e dos contadores com_reserva e sem_reserva.
+
