@@ -32,17 +32,24 @@ def verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data
     return True
     
 
-#Faz uma análise geral de quantos quartos estão disponíveis ou indisponíveis
-def resumo_quartos(quartos):
-    disponiveis = 0
-    indisponiveis = 0
+#Faz uma análise geral de quantos quartos estão com reserva e sem reserva
+def resumo_reservas(quartos, reservas):
+    com_reserva = 0
+    sem_reserva = 0
     for i in range(len(quartos)):
-        if quartos[i][2] == 'Disponível' :
-            disponiveis= disponiveis + 1
-        else:
-            indisponiveis= indisponiveis + 1
-    print('A quantidade geral de quartos disponíveis é: ', disponiveis)
-    print('A quantidade geral de quartos indisponíveis é: ', indisponiveis)
+         encontrado = False
+
+         for j in range(len(reservas)):
+            if reservas[j][4] == quartos[i][0]:
+                encontrado = True
+        
+         if encontrado == True:
+            com_reserva = com_reserva + 1
+         else:
+            sem_reserva = sem_reserva + 1
+
+    print('A quantidade geral de quartos com reserva é: ', com_reserva)
+    print('A quantidade geral de quartos sem reserva é: ', sem_reserva)
 
 
     
