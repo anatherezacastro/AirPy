@@ -1,9 +1,9 @@
 from cadastro import cadastrar_hospedes, realizar_reserva, reservas
 from gerenciamento import visualizar_quartos, verificar_disponibilidade, resumo_reservas
 
-tipos_quartos= [['Standard', 'Quantidade de quartos: 4', 100], 
-                ['Premium', 'Quantidade de quartos: 3', 250],
-                ['Luxo', 'Quantidade de quartos: 3', 500]]
+tipos_quartos= [['Standard', '4', 100], 
+                ['Premium', '3', 250],
+                ['Luxo', ' 3', 500]]
 
 quartos = [
     ['Quarto 1', 'Standard'],

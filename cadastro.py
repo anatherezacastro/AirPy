@@ -20,8 +20,6 @@ arq.close()
 def cadastrar_hospedes():
     continuar = 'S'
     while continuar == 'S':
-        print('Seja bem vindo ao Hotel AirPy!')
-
         nome = input('Digite o nome completo do hóspede:')
         cpf = input('Digite o CPF do hóspede: ')
 
