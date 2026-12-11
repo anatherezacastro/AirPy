@@ -112,7 +112,6 @@ def realizar_reserva(quartos, tipos_quartos):
 
         if data_saida <= data_entrada:
             print('Data de saída inválida!')
-            return
 
         else:
             if verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data_saida):
