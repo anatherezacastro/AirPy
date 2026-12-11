@@ -1,6 +1,6 @@
 #Autor(a): Ana Thereza Castro Rodrigues
 
-#Função para calcular o número de diárias
+#Função para calcular o número de diárias do usuário
 from datetime import datetime
 
 def calcular_diarias(data_checkin, data_checkout):
@@ -16,9 +16,6 @@ def calcular_diarias(data_checkin, data_checkout):
         print("Data de check-out inválida!")
         return 0
 
-#testando a função
-resultado= calcular_diarias("20261215", "20261212")
-print("Quantidade de diárias: ", resultado)
 
 
 #Função para verificar se há crianças
@@ -28,9 +25,6 @@ def verificar_crianca(quantidade_criancas):
     else:
         return False
 
-#testando a função
-resultado= verificar_crianca(3)
-print(resultado)
 
 
 #Função para calcular o desconto com base se há crianças ou não
@@ -41,16 +35,9 @@ def calcular_desconto(valor_hospedagem, crianca):
         desconto= 0
     return desconto
 
-#testando a função
-resultado= calcular_desconto(600, True)
-print("Desconto: ", resultado)
 
 
 #Função para calcular o valor total da hospedagem
 def calcular_total(valor_hospedagem, desconto):
     total= valor_hospedagem - desconto
     return total
-
-#testando a função
-resultado= calcular_total(600, 60)
-print("Valor final da hospedagem: R$ ", resultado)
