@@ -1,12 +1,12 @@
-Diário de IA — Projeto AirPy
+DiÃ¡rio de IA - Projeto AirPy
 Nome: Alicia do Nascimento Freitas
-1. Cadastro e verificação de hóspedes
-Utilizei a IA para entender como verificar se um hóspede já estava cadastrado no sistema. Ela me ajudou a compreender como utilizar o laço for para percorrer a lista de hóspedes e comparar os CPFs já registrados com o CPF digitado pelo usuário. Também me ajudou a entender a utilização da variável encontrado, que identifica se o CPF já existe, evitando cadastros duplicados.
-2. Armazenamento dos hóspedes em arquivo CSV
-Utilizei a IA para entender como implementar o armazenamento dos dados dos hóspedes no arquivo hospedes.csv. Ela me ajudou a entender alguns comandos, pois pedi para me explicar, como csv.reader e  csv.writer. Com isso, foi possível salvar nome, CPF e telefone no arquivo, além de carregar os cadastros já existentes quando o programa é executado novamente.
-3. Organização da função de realização de reservas
-Na função realizar_reserva(). Ela me ajudou a organizar a sequência de etapas necessárias para realizar uma reserva (mas sem fazer o código para mim), como selecionar um hóspede cadastrado, escolher um quarto e informar as datas de entrada e saída.
-4. Resolução de erros no código e no armazenamento das reservas
-Também utilizei a IA para identificar e corrigir erros durante o desenvolvimento do projeto, principalmente relacionados aos arquivos CSV, à forma como as informações eram acessadas e utilizadas pelas funções. 
-A IA me ajudou a entender a origem dos erros e a realizar os ajustes necessários para que os dados das reservas fossem armazenados corretamente no arquivo reservas.csv.
+1. Cadastro e verificaÃ§Ã£o de hÃ³spedes
+Utilizei a IA para entender como verificar se um hÃ³spede jÃ¡ estava cadastrado no sistema. Ela me ajudou a compreender como utilizar o laÃ§o for para percorrer a lista de hÃ³spedes e comparar os CPFs jÃ¡ registrados com o CPF digitado pelo usuÃ¡rio. TambÃ©m me ajudou a entender a utilizaÃ§Ã£o da variÃ¡vel encontrado, que identifica se o CPF jÃ¡ existe, evitando cadastros duplicados.
+2. Armazenamento dos hÃ³spedes em arquivo CSV
+Utilizei a IA para entender como implementar o armazenamento dos dados dos hÃ³spedes no arquivo hospedes.csv. Ela me ajudou a entender alguns comandos, pois pedi para me explicar, como csv.reader e  csv.writer. Com isso, foi possÃ­vel salvar nome, CPF e telefone no arquivo, alÃ©m de carregar os cadastros jÃ¡ existentes quando o programa Ã© executado novamente.
+3. OrganizaÃ§Ã£o da funÃ§Ã£o de realizaÃ§Ã£o de reservas
+Na funÃ§Ã£o realizar_reserva(). Ela me ajudou a organizar a sequÃªncia de etapas necessÃ¡rias para realizar uma reserva (mas sem fazer o cÃ³digo para mim), como selecionar um hÃ³spede cadastrado, escolher um quarto e informar as datas de entrada e saÃ­da.
+4. ResoluÃ§Ã£o de erros no cÃ³digo e no armazenamento das reservas
+TambÃ©m utilizei a IA para identificar e corrigir erros durante o desenvolvimento do projeto, principalmente relacionados aos arquivos CSV, Ã  forma como as informaÃ§Ãµes eram acessadas e utilizadas pelas funÃ§Ãµes. 
+A IA me ajudou a entender a origem dos erros e a realizar os ajustes necessÃ¡rios para que os dados das reservas fossem armazenados corretamente no arquivo reservas.csv.
 

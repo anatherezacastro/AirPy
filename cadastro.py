@@ -96,6 +96,7 @@ def realizar_reserva(quartos, tipos_quartos):
         for i in range(len(quartos)):
             if quartos[i][0] == nome_quarto:
                 tipo_quarto = quartos[i][1]
+                print('Tipo de quarto:', tipo_quarto)
 
         if tipo_quarto == '':
             print('Quarto não encontrado!')
