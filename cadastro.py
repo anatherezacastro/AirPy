@@ -130,7 +130,7 @@ def realizar_reserva(quartos, tipos_quartos):
 
                     reservas.append([nome, cpf, quantidade_hospedes, quantidade_criancas, nome_quarto, data_entrada, data_saida, total])
 
-                    arq = open('reservas.csv', 'a', newline='', encoding='utf-8')
+                    arq = open('reservas.csv', 'a', newline='')
                     escritor = csv.writer(arq)
                     escritor.writerow([nome, cpf, quantidade_hospedes, quantidade_criancas, nome_quarto, data_entrada, data_saida, total])
                     arq.close()
