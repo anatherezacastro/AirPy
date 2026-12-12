@@ -51,10 +51,23 @@ def resumo_reservas(quartos, reservas):
     print('A quantidade geral de quartos com reserva é: ', com_reserva)
     print('A quantidade geral de quartos sem reserva é: ', sem_reserva)
 
-def cancelar_reserva(reservas, nome_quarto):
+import csv
+
+def cancelar_reserva(reservas, cpf):
+    encontrado = False
     for i in range(len(reservas)):
-        if reservas[i][4] == nome_quarto:
+        if reservas[i][1] == cpf:
+            encontrado = True
             del reservas[i]
             print('Reserva cancelada com sucesso!')
-            return
-    print('Reserva não encontrada.')
+            break
+
+    if encontrado == True:
+        with open('reservas.csv', 'w', newline='') as arq:
+            escritor = csv.writer(arq)
+            escritor.writerow(['Nome', 'CPF', 'Quantidade de hóspedes', 'Quantidade de crianças', 'Quarto', 'Data de entrada', 'Data de saída', 'Valor total'])
+            for reserva in reservas:
+                escritor.writerow(reserva)
+    else:
+        print('Reserva não encontrada para o CPF informado.')
+        
