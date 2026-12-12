@@ -12,7 +12,7 @@ arq = open('hospedes.csv', 'r', newline='')
 leitor = csv.reader(arq)
 
 for linha in leitor: 
-    if linha:              
+    if linha and linha[0] != 'Nome':              
         hospedes.append(linha)
 
 arq.close()
@@ -56,7 +56,7 @@ arquivo = open('reservas.csv', 'r', newline='')
 leitor = csv.reader(arquivo)
 
 for linha in leitor:
-    if linha:
+    if linha and linha[0] != 'Nome':
         reservas.append(linha)
 
 arquivo.close()

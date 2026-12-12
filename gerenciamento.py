@@ -51,6 +51,10 @@ def resumo_reservas(quartos, reservas):
     print('A quantidade geral de quartos com reserva é: ', com_reserva)
     print('A quantidade geral de quartos sem reserva é: ', sem_reserva)
 
-
-    
-
+def cancelar_reserva(reservas, nome_quarto):
+    for i in range(len(reservas)):
+        if reservas[i][4] == nome_quarto:
+            del reservas[i]
+            print('Reserva cancelada com sucesso!')
+            return
+    print('Reserva não encontrada.')
