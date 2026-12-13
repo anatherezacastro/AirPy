@@ -1,4 +1,6 @@
 #Autor(a): Ana Thereza Castro Rodrigues
+from colorama import Fore, Style, init
+init(autoreset=True)
 
 #Função para calcular o número de diárias do usuário
 from datetime import datetime
@@ -13,7 +15,7 @@ def calcular_diarias(data_checkin, data_checkout):
         diarias= (saida - entrada).days
         return diarias
     else:
-        print("Data de check-out inválida!")
+        print(Fore.RED + Style.BRIGHT + "Data de check-out inválida!")
         return 0
 
 

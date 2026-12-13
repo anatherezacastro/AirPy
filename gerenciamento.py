@@ -1,10 +1,27 @@
+from colorama import Fore, Style, init
+from tabulate import tabulate
+init(autoreset=True)
+
 #Autor: Luís Felipe de Oliveira Almeida
 
 #mostra os tipos de quartos do hotel 
 def visualizar_quartos(tipos_quartos):
-    print('Seja bem vindo ao Hotel AirPy!')
+    print(Fore.LIGHTBLACK_EX + Style.BRIGHT + '\n========== AIRPY - TIPOS DE QUARTOS ==========\n')
+
+    dados = []
+
     for y in range(len(tipos_quartos)):
-            print(f"Tipo de quarto: {tipos_quartos[y][0]} | Quantidade de quartos: {tipos_quartos[y][1]} | Valor da diária: R${tipos_quartos[y][2]}")
+        dados.append([
+            tipos_quartos[y][0],
+            tipos_quartos[y][1].strip(),
+            f"R$ {float(tipos_quartos[y][2]):.2f}"
+        ])
+
+    print(Fore.LIGHTBLACK_EX + Style.BRIGHT + tabulate(
+        dados,
+        headers=['Tipo de quarto', 'Quantidade', 'Valor da diária'],
+        tablefmt='rounded_grid'
+    ))
 
 
 #verificação de quartos para o cadastro de reservas, verifica se o quarto está disponível ou não com a data de entrada e saída do hóspede
@@ -16,7 +33,7 @@ def verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data
         if quartos[l][0] == nome_quarto:
             encontrado = True
     if encontrado == False:
-            print('Quarto não encontrado. Por favor, verifique o nome digitado e tente novamente.')
+            print(Fore.RED + Style.BRIGHT + 'Quarto não encontrado. Por favor, verifique o nome digitado e tente novamente.')
             return False
 
     for j in range(len(reservas)):
@@ -25,10 +42,10 @@ def verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data
             saida_reservada = int(reservas[j][6])
 
             if data_entrada < saida_reservada and data_saida > entrada_reservada:
-                print('O quarto está indisponível para o período selecionado.')
+                print(Fore.RED + Style.BRIGHT + 'O quarto está indisponível para o período selecionado.')
                 return False
                 
-    print('O quarto está disponível para o período selecionado.')
+    print(Fore.GREEN + Style.BRIGHT + 'O quarto está disponível para o período selecionado.')
     return True
     
 
@@ -59,7 +76,7 @@ def cancelar_reserva(reservas, cpf):
         if reservas[i][1] == cpf:
             encontrado = True
             del reservas[i]
-            print('Reserva cancelada com sucesso!')
+            print(Fore.GREEN + Style.BRIGHT + 'Reserva cancelada com sucesso!')
             break
 
     if encontrado == True:
@@ -69,5 +86,5 @@ def cancelar_reserva(reservas, cpf):
             for reserva in reservas:
                 escritor.writerow(reserva)
     else:
-        print('Reserva não encontrada para o CPF informado.')
+        print(Fore.RED + Style.BRIGHT + 'Reserva não encontrada para o CPF informado.')
         
