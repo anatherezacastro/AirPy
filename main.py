@@ -1,3 +1,7 @@
+from colorama import Fore, Style, init
+from tabulate import tabulate
+init(autoreset=True)
+
 from cadastro import cadastrar_hospedes, realizar_reserva, reservas, hospedes
 from gerenciamento import cancelar_reserva, visualizar_quartos, verificar_disponibilidade, resumo_reservas
 
@@ -18,16 +22,22 @@ quartos = [
     ['Quarto 10', 'Luxo']
 ]
 
-print('===== AIRPY - HOTEL =====')
-print('1 - Cadastrar hóspede')
-print('2 - Realizar reserva')
-print('3 - Visualizar quartos')
-print('4 - Consultar reservas')
-print('5 - Consultar hóspedes')
-print('6 - Cancelar reserva')
-print('7 - Sair')
+print(Fore.LIGHTBLACK_EX + Style.BRIGHT + '\n===== AIRPY - HOTEL =====\n')
 
-escolha = int(input('Digite a opção desejada: '))
+opcoes=[
+    ['1', 'Cadastrar hóspede'],
+    ['2', 'Realizar reserva'],
+    ['3', 'Visualizar quartos'],
+    ['4', 'Consultar reservas'],
+    ['5', 'Consultar hóspedes'],
+    ['6', 'Cancelar reserva'],
+    ['7', 'Sair'],
+]
+
+print(Fore.LIGHTBLACK_EX + tabulate(opcoes, headers=['OPÇÃO', 'FUNCIONALIDADE'], tablefmt='rounded_grid'))
+print()
+
+escolha = int(input(Fore.LIGHTBLACK_EX + 'Digite a opção desejada: '))
 
 if escolha == 1:
     cadastrar_hospedes()
@@ -40,7 +50,7 @@ elif escolha == 3:
 
 elif escolha == 4:
     if len(reservas) == 0:
-        print('Não existem reservas cadastradas!')
+        print(Fore.RED + 'Não existem reservas cadastradas!')
     else:
         print('Nome | CPF | Quantidade de hóspedes | Quantidade de crianças | Quarto | Data de entrada | Data de saída | Valor total')
         for reserva in reservas:
@@ -49,7 +59,7 @@ elif escolha == 4:
 
 elif escolha == 5:
     if len(hospedes) == 0:
-        print('Não existem hóspedes cadastrados!')
+        print(Fore.RED + 'Não existem hóspedes cadastrados!')
     else:
         print('Nome | CPF | Telefone')
         for hospede in hospedes:
@@ -60,7 +70,7 @@ elif escolha == 6:
     cancelar_reserva(reservas, cpf)
 
 elif escolha == 7:
-    print('Obrigado por utilizar o AirPy!')
+    print(Fore. GREEN + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
 
 else:
-    print('Opção inválida!')
+    print(Fore.RED + 'Opção inválida!')
