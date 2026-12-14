@@ -34,43 +34,55 @@ opcoes=[
     ['7', 'Sair'],
 ]
 
-print(Fore.BLUE + Style.BRIGHT + tabulate(opcoes, headers=['OPÇÃO', 'FUNCIONALIDADE'], tablefmt='rounded_grid'))
-print()
+continuar= 'S'
 
-escolha = int(input(Fore.LIGHTBLACK_EX + Style.BRIGHT + 'Digite a opção desejada: '))
+while continuar == 'S':
 
-if escolha == 1:
-    cadastrar_hospedes()
+    print(Fore.BLUE + Style.BRIGHT + tabulate(opcoes, headers=['OPÇÃO', 'FUNCIONALIDADE'], tablefmt='rounded_grid'))
+    print()
 
-elif escolha == 2:
-    realizar_reserva(quartos, tipos_quartos)
+    escolha = int(input(Fore.LIGHTBLACK_EX + Style.BRIGHT + 'Digite a opção desejada: '))
 
-elif escolha == 3:
-    visualizar_quartos(tipos_quartos)
+    if escolha == 1:
+        cadastrar_hospedes()
 
-elif escolha == 4:
-    if len(reservas) == 0:
-        print(Fore.RED + Style.BRIGHT + 'Não existem reservas cadastradas!')
+    elif escolha == 2:
+        realizar_reserva(quartos, tipos_quartos)
+
+    elif escolha == 3:
+        visualizar_quartos(tipos_quartos)
+
+    elif escolha == 4:
+        if len(reservas) == 0:
+            print(Fore.RED + Style.BRIGHT + 'Não existem reservas cadastradas!')
+        else:
+            print('Nome | CPF | Quantidade de hóspedes | Quantidade de crianças | Quarto | Data de entrada | Data de saída | Valor total')
+            for reserva in reservas:
+                print(reserva)
+                print(resumo_reservas(quartos, reservas))
+
+    elif escolha == 5:
+        if len(hospedes) == 0:
+            print(Fore.RED + Style.BRIGHT + 'Não existem hóspedes cadastrados!')
+        else:
+            print('Nome | CPF | Telefone')
+            for hospede in hospedes:
+                print(hospede)
+
+    elif escolha == 6:
+        cpf = input('Digite seu CPF para localizar a reserva: ')
+        cancelar_reserva(reservas, cpf)
+
+    elif escolha == 7:
+        print(Fore. GREEN + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
+        continuar = 'N'
     else:
-        print('Nome | CPF | Quantidade de hóspedes | Quantidade de crianças | Quarto | Data de entrada | Data de saída | Valor total')
-        for reserva in reservas:
-            print(reserva)
-            print(resumo_reservas(quartos, reservas))
+        print(Fore.RED + Style.BRIGHT + 'Opção inválida!')
 
-elif escolha == 5:
-    if len(hospedes) == 0:
-        print(Fore.RED + Style.BRIGHT + 'Não existem hóspedes cadastrados!')
-    else:
-        print('Nome | CPF | Telefone')
-        for hospede in hospedes:
-            print(hospede)
-
-elif escolha == 6:
-    cpf = input('Digite seu CPF para localizar a reserva: ')
-    cancelar_reserva(reservas, cpf)
-
-elif escolha == 7:
-    print(Fore. GREEN + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
-
-else:
-    print(Fore.RED + Style.BRIGHT + 'Opção inválida!')
+    if continuar == 'S':
+        continuar = input('Deseja voltar ao menu? (S/N): ').upper()
+        while continuar != 'S' and continuar != 'N':
+            print(Fore.RED + Style.BRIGHT + 'Opção inválida! Digite S ou N.')
+            continuar = input('Deseja voltar ao menu? (S/N): ').upper()
+        if continuar == 'N':
+            print(Fore.BLUE + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
