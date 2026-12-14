@@ -59,7 +59,7 @@ while continuar == 'S':
             print('Nome | CPF | Quantidade de hóspedes | Quantidade de crianças | Quarto | Data de entrada | Data de saída | Valor total')
             for reserva in reservas:
                 print(reserva)
-                print(resumo_reservas(quartos, reservas))
+            print(resumo_reservas(quartos, reservas))
 
     elif escolha == 5:
         if len(hospedes) == 0:
@@ -74,7 +74,7 @@ while continuar == 'S':
         cancelar_reserva(reservas, cpf)
 
     elif escolha == 7:
-        print(Fore. GREEN + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
+        print(Fore.BLUE + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
         continuar = 'N'
     else:
         print(Fore.RED + Style.BRIGHT + 'Opção inválida!')
