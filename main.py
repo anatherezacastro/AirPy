@@ -22,7 +22,7 @@ quartos = [
     ['Quarto 10', 'Luxo']
 ]
 
-print(Fore.LIGHTBLACK_EX + Style.BRIGHT + '\n===== AIRPY - HOTEL =====\n')
+print(Fore.BLUE + Style.BRIGHT + '\n===== AIRPY - HOTEL =====\n')
 
 opcoes=[
     ['1', 'Cadastrar hóspede'],
@@ -34,10 +34,10 @@ opcoes=[
     ['7', 'Sair'],
 ]
 
-print(Fore.LIGHTBLACK_EX + tabulate(opcoes, headers=['OPÇÃO', 'FUNCIONALIDADE'], tablefmt='rounded_grid'))
+print(Fore.BLUE + Style.BRIGHT + tabulate(opcoes, headers=['OPÇÃO', 'FUNCIONALIDADE'], tablefmt='rounded_grid'))
 print()
 
-escolha = int(input(Fore.LIGHTBLACK_EX + 'Digite a opção desejada: '))
+escolha = int(input(Fore.LIGHTBLACK_EX + Style.BRIGHT + 'Digite a opção desejada: '))
 
 if escolha == 1:
     cadastrar_hospedes()
@@ -50,7 +50,7 @@ elif escolha == 3:
 
 elif escolha == 4:
     if len(reservas) == 0:
-        print(Fore.RED + 'Não existem reservas cadastradas!')
+        print(Fore.RED + Style.BRIGHT + 'Não existem reservas cadastradas!')
     else:
         print('Nome | CPF | Quantidade de hóspedes | Quantidade de crianças | Quarto | Data de entrada | Data de saída | Valor total')
         for reserva in reservas:
@@ -59,7 +59,7 @@ elif escolha == 4:
 
 elif escolha == 5:
     if len(hospedes) == 0:
-        print(Fore.RED + 'Não existem hóspedes cadastrados!')
+        print(Fore.RED + Style.BRIGHT + 'Não existem hóspedes cadastrados!')
     else:
         print('Nome | CPF | Telefone')
         for hospede in hospedes:
@@ -73,4 +73,4 @@ elif escolha == 7:
     print(Fore. GREEN + Style.BRIGHT + 'Obrigado por utilizar o AirPy!')
 
 else:
-    print(Fore.RED + 'Opção inválida!')
+    print(Fore.RED + Style.BRIGHT + 'Opção inválida!')

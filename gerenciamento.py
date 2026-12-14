@@ -6,7 +6,7 @@ init(autoreset=True)
 
 #mostra os tipos de quartos do hotel 
 def visualizar_quartos(tipos_quartos):
-    print(Fore.LIGHTBLACK_EX + Style.BRIGHT + '\n========== AIRPY - TIPOS DE QUARTOS ==========\n')
+    print(Fore.BLUE + Style.BRIGHT + '\n========== AIRPY - TIPOS DE QUARTOS ==========\n')
 
     dados = []
 
@@ -17,7 +17,7 @@ def visualizar_quartos(tipos_quartos):
             f"R$ {float(tipos_quartos[y][2]):.2f}"
         ])
 
-    print(Fore.LIGHTBLACK_EX + Style.BRIGHT + tabulate(
+    print(Fore.BLUE + Style.BRIGHT + tabulate(
         dados,
         headers=['Tipo de quarto', 'Quantidade', 'Valor da diária'],
         tablefmt='rounded_grid'

@@ -1,3 +1,7 @@
+from colorama import Fore, Style, init
+from tabulate import tabulate
+init(autoreset=True)
+
 #Autor: Alicia do Nascimento Freitas
 #Cadastro de hospedes - Função 1 Alicia
 import csv
@@ -64,7 +68,7 @@ arquivo.close()
 
 def realizar_reserva(quartos, tipos_quartos):
     if len(hospedes) == 0:
-        print('Não existem hóspedes cadastrados!')
+        print(Fore.RED + Style.BRIGHT + 'Não existem hóspedes cadastrados!')
         return
 
     continuar = 'S'
@@ -81,7 +85,7 @@ def realizar_reserva(quartos, tipos_quartos):
         escolha = int(input('Digite o número do hóspede que deseja realizar a reserva: '))
 
         if escolha < 1 or escolha > len(hospedes):
-            print('Número de hóspede inválido!')
+            print(Fore.RED + Style.BRIGHT + 'Número de hóspede inválido!')
             return
 
         nome = hospedes[escolha - 1][0]
@@ -97,7 +101,7 @@ def realizar_reserva(quartos, tipos_quartos):
                 print('Tipo de quarto:', tipo_quarto)
 
         if tipo_quarto == '':
-            print('Quarto não encontrado!')
+            print(Fore.RED + Style.BRIGHT + 'Quarto não encontrado!')
             return
 
         preco_diaria = 0
@@ -110,7 +114,7 @@ def realizar_reserva(quartos, tipos_quartos):
         data_saida = int(input('Digite a data de saída (AAAAMMDD): '))
 
         if data_saida <= data_entrada:
-            print('Data de saída inválida!')
+            print(Fore.RED + Style.BRIGHT + 'Data de saída inválida!')
 
         else:
             if verificar_disponibilidade(quartos, nome_quarto, reservas, data_entrada, data_saida):
@@ -135,15 +139,15 @@ def realizar_reserva(quartos, tipos_quartos):
                     escritor.writerow([nome, cpf, quantidade_hospedes, quantidade_criancas, nome_quarto, data_entrada, data_saida, total])
                     arq.close()
 
-                    print('Reserva realizada!')
+                    print(Fore.GREEN + Style.BRIGHT + 'Reserva realizada!')
 
                 else:
-                    print('Não foi possível calcular as diárias.')
+                    print(Fore.RED + Style.BRIGHT + 'Não foi possível calcular as diárias.')
 
             else:
-                print('Não foi possível realizar a reserva.')
+                print(Fore.RED + Style.BRIGHT + 'Não foi possível realizar a reserva.')
 
         continuar = input('Deseja realizar outra reserva? Aperte S para sim ou N para não: ').upper()
 
         if continuar == 'N':
-            print('Obrigado por utilizar o AirPy, volte sempre!')
+            print(Fore.BLUE + Style.BRIGHT + 'Obrigado por utilizar o AirPy, volte sempre!')
