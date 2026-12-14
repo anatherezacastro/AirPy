@@ -59,7 +59,7 @@ while continuar == 'S':
             print('Nome | CPF | Quantidade de hóspedes | Quantidade de crianças | Quarto | Data de entrada | Data de saída | Valor total')
             for reserva in reservas:
                 print(reserva)
-            print(resumo_reservas(quartos, reservas))
+            resumo_reservas(quartos, reservas)
 
     elif escolha == 5:
         if len(hospedes) == 0:
